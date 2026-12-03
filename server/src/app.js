@@ -34,7 +34,7 @@ app.use((req, res, next) => {
 app.get(['/', '/api'], (req, res) => {
   res.status(200).json({
     success: true,
-    message: '🏀 Welcome to RVU Sports Portal API Server!',
+    message: '🏅 Welcome to RVU Sports Portal API Server!',
     university: 'RV University, Bengaluru',
     status: 'online',
     frontendUrl: CLIENT_URL,
