@@ -24,7 +24,7 @@ function FeaturesSection() {
             <span className="feature-number">02</span>
             <h3 className="feature-title">Match Statistics</h3>
             <p className="feature-desc">
-              Access comprehensive scorecards, individual player metrics, MVP recognition,
+              Access comprehensive scorecards, individual player metrics
               and tournament outcome analytics.
             </p>
           </div>
