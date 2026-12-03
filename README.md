@@ -1,140 +1,180 @@
-# RVU Sports Portal — Full Stack Platform
+# RVU Sports Portal
 
-A centralized, full-stack sports management platform designed for **RV University**, built with **React (Frontend)** and **Node.js / Express (Backend)**, meeting all criteria of the Full Stack Development evaluation rubric.
+A full-stack sports management portal for RV University that brings varsity sports information and campus competitions into one place. Students and athletes can browse teams, rosters, match results, and tournaments, then register for competitions using their university account. Authorized staff can maintain the sports directory and tournament listings through a management dashboard.
 
----
+The project separates the React user interface from an Express REST API. MongoDB stores account, sport, match, and tournament data, while API validation and role-based authorization control how that data is accessed and updated.
 
-## 🎯 Evaluation Rubric Alignment
+## Features
 
-| Sl. No | Criteria | Implementation in Project |
-|---|---|---|
-| **1** | **Frontend Development & Responsiveness** | Fully functional, responsive React interface styled with custom RVU teal & gold themes, sports rosters, tournament registration, mobile drawer navigation, and accessible modals. |
-| **2** | **Backend Development & APIs** | Express.js REST API with complete CRUD capabilities, strict domain validation, health checks, route parameters, and centralized error handling. |
-| **3** | **Database Design & Integration** | Schema-validated persistent data store (`server/data/db.json`) supporting collections for `users`, `sports`, `tournaments`, and `matches` with relationship integrity and duplicate prevention. |
-| **4** | **Authentication & Security** | Secure JWT Bearer authentication, bcrypt password hashing, and strict authorization restricting access exclusively to official `@rvu.edu.in` university emails. |
+- Responsive React interface for sports, teams, rosters, match results, and tournaments.
+- Student sign-in and registration restricted to `@rvu.edu.in` addresses.
+- JWT authentication, bcrypt password hashing, and role-based access for staff actions.
+- Staff dashboard for creating, editing, and deleting sports and tournaments.
+- Tournament registration with duplicate-registration checks.
+- REST API backed by MongoDB Atlas, with validation and centralized error handling.
 
----
+## Technology
 
-## 📂 Project Architecture
+- **Frontend:** React 19, Vite 8
+- **Backend:** Node.js, Express 4
+- **Database:** MongoDB Atlas with Mongoose
+- **Authentication:** JSON Web Tokens and bcrypt
+
+## Project structure
+
+The tree below lists the tracked project files; dependency folders, build output, and local environment secrets are excluded.
 
 ```text
 rvu-sports/
-├── client/                     # ⚛️ React 19 + Vite 8 Frontend
-│   ├── public/                 # Static assets & RVU SVGs
-│   ├── src/
-│   │   ├── assets/images/      # Team backdrops, logos & emblems
-│   │   ├── services/
-│   │   │   └── api.js          # REST API Client communicating with Express
-│   │   ├── App.css             # Component-level responsive styles
-│   │   ├── App.jsx             # Main React application
-│   │   ├── index.css           # Global theme tokens & resets
-│   │   └── main.jsx            # React root mount
-│   ├── index.html
-│   ├── vite.config.js          # Configured with proxy to http://localhost:5000/api
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── README.md
+├── client/
 │   ├── eslint.config.js
-│   └── package.json
-│
-├── server/                     # 🚀 Node.js + Express REST API Backend
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── vite.config.js
+│   ├── public/
+│   │   ├── RVU-logo.svg
+│   │   └── favicon.svg
+│   └── src/
+│       ├── App.css
+│       ├── App.jsx
+│       ├── index.css
+│       ├── main.jsx
+│       ├── assets/
+│       │   └── images/
+│       │       ├── Artboard 1.png
+│       │       ├── Football.jpeg
+│       │       ├── RVU-logo.svg
+│       │       └── rvu-sports-logo.png
+│       ├── components/
+│       │   ├── AboutSection.jsx
+│       │   ├── AuthStatusBar.jsx
+│       │   ├── FeaturesSection.jsx
+│       │   ├── Footer.jsx
+│       │   ├── HeroSection.jsx
+│       │   ├── LoginModal.jsx
+│       │   ├── Navbar.jsx
+│       │   ├── SportCard.jsx
+│       │   ├── SportsSection.jsx
+│       │   ├── ToastBanner.jsx
+│       │   ├── TournamentCard.jsx
+│       │   ├── TournamentsSection.jsx
+│       │   └── staff/
+│       │       ├── SportForm.jsx
+│       │       ├── SportsManagement.jsx
+│       │       ├── StaffDashboard.jsx
+│       │       ├── StaffSidebar.jsx
+│       │       ├── TournamentForm.jsx
+│       │       └── TournamentManagement.jsx
+│       └── services/
+│           └── api.js
+├── server/
+│   ├── .env.example
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── test-api.js
 │   ├── data/
-│   │   └── db.json             # Persistent schema store
-│   ├── src/
-│   │   ├── config/             # DB & env configuration
-│   │   ├── controllers/        # Request handlers (auth, sports, tournaments)
-│   │   ├── middleware/         # JWT auth & error handlers
-│   │   ├── models/             # Database schema engine & seed data
-│   │   ├── routes/             # REST route endpoints
-│   │   └── server.js           # Express app entry point
-│   ├── test-api.js             # Automated API test suite
-│   ├── .env                    # Server environment variables
-│   └── package.json
-│
-├── package.json                # Root package configuration
-└── README.md
+│   │   └── db.json
+│   └── src/
+│       ├── app.js
+│       ├── server.js
+│       ├── config/
+│       │   └── db.js
+│       ├── controllers/
+│       │   ├── authController.js
+│       │   ├── sportsController.js
+│       │   └── tournamentsController.js
+│       ├── middleware/
+│       │   ├── authMiddleware.js
+│       │   └── errorHandler.js
+│       ├── models/
+│       │   ├── Match.js
+│       │   ├── Sport.js
+│       │   ├── Tournament.js
+│       │   ├── User.js
+│       │   └── database.js
+│       └── routes/
+│           ├── authRoutes.js
+│           ├── sportsRoutes.js
+│           └── tournamentsRoutes.js
 ```
 
----
+## Run locally
 
-## ⚡ Quick Start Guide
+Prerequisites: Node.js 18+ and npm.
 
-### 1. Prerequisites
-* [Node.js](https://nodejs.org/) (version 18 or higher)
-* `npm`
+1. Install dependencies from the repository root:
 
-### 2. Install Dependencies
-Run the following from the root directory:
-```bash
-# Install both client and server dependencies
-npm run install:all
-```
+   ```bash
+   npm run install:all
+   ```
 
-### 3. Run the Backend Server
-In your first terminal:
-```bash
-npm run dev:server
-# or cd server && npm run dev
-```
-* **API Server**: `http://localhost:5000`
+2. Create `server/.env` and configure the database:
 
-### 4. Run the React Frontend
-In a second terminal:
-```bash
-npm run dev:client
-# or cd client && npm run dev
-```
-* **Frontend App**: `http://localhost:5173`
+   ```env
+   MONGO_URI=your_mongodb_atlas_connection_string
+   JWT_SECRET=your_long_random_secret
+   PORT=5000
+   CLIENT_URL=http://localhost:5173
+   ```
 
----
+3. Start the backend and frontend in separate terminals:
 
-## 🔑 Authentication & Demo Accounts
+   ```bash
+   npm run dev:server
+   npm run dev:client
+   ```
 
-Only emails ending with `@rvu.edu.in` are authorized to sign in. The system includes pre-seeded demo accounts:
+   The API runs at `http://localhost:5000` and the frontend at `http://localhost:5173`. On an empty database, the backend seeds sports, tournaments, match results, and demo accounts.
 
-| Role | University Email | Password |
+   **Local API note:** The frontend API client currently targets the deployed backend. To use your local backend, change `API_BASE_URL` in `client/src/services/api.js` to `http://localhost:5000/api`.
+
+## Demo accounts
+
+These accounts are created when the database is first seeded:
+
+| Role | Email | Password |
 |---|---|---|
-| **Student / Athlete** | `aman.varma@rvu.edu.in` | `password123` |
-| **Coach / Faculty** | `coach.sharma@rvu.edu.in` | `password123` |
-| **Student** | `kavya.nair@rvu.edu.in` | `password123` |
+| Student / Athlete | `aman.varma@rvu.edu.in` | `password123` |
+| Coach / Staff | `coach.sharma@rvu.edu.in` | `password123` |
+| Student | `kavya.nair@rvu.edu.in` | `password123` |
 
-*Any new valid `@rvu.edu.in` email entered will be securely provisioned with bcrypt password hashing.*
+New student accounts can be provisioned using an official university email. Staff accounts must be provisioned by an administrator.
 
----
+## API overview
 
-## 📡 REST API Endpoints
+All endpoints are prefixed with `/api`.
 
-### Authentication
-* `POST /api/auth/login` — Sign in with `@rvu.edu.in` email and password (returns JWT).
-* `POST /api/auth/register` — Register a new student or faculty account.
-* `GET  /api/auth/me` — Retrieve current user profile (requires Bearer token).
+| Area | Endpoints |
+|---|---|
+| Authentication | `POST /auth/login`, `POST /auth/register`, `GET /auth/me` |
+| Sports | `GET /sports`, `GET /sports/:id`, `GET /sports/matches/recent` |
+| Sports management | `POST /sports`, `PUT /sports/:id`, `DELETE /sports/:id` (staff only) |
+| Tournaments | `GET /tournaments`, `GET /tournaments/:id`, `POST /tournaments/:id/register` |
+| Tournament management | `POST /tournaments`, `PUT /tournaments/:id`, `DELETE /tournaments/:id` (staff only) |
 
-### Sports
-* `GET  /api/sports` — List all 5 varsity sports with active rosters and captains.
-* `GET  /api/sports/:id` — Retrieve detailed information and matches for a specific sport.
-* `GET  /api/sports/matches/recent` — Retrieve recent collegiate match scores and MVPs.
+Protected endpoints require a Bearer token. Sports and tournament management endpoints require a staff, faculty, or admin role.
 
-### Tournaments
-* `GET  /api/tournaments` — List upcoming championships and open leagues.
-* `GET  /api/tournaments/:id` — Retrieve tournament info and registered athlete count.
-* `POST /api/tournaments/:id/register` — Register logged-in athlete (requires Bearer token).
+## Checks
 
----
-
-## 🧪 Automated Testing
-
-To run the automated API, database, and security test suite:
 ```bash
-cd server
-npm test
+npm run build:client
+npm run lint:client
+npm run test:server
 ```
-Runs 8 automated test assertions verifying:
-1. API Health check response.
-2. Sports and rosters endpoints.
-3. Tournament fixtures.
-4. Rejection of unauthorized non-`@rvu.edu.in` domains with HTTP 403.
-5. Generation of signed JWT tokens for valid logins.
-6. Bearer token authorization on private routes.
-7. Tournament registration and duplicate prevention.
 
----
+The server test suite exercises API behavior, authentication, authorization, validation, and CRUD operations. It requires a working MongoDB connection configured in `server/.env`.
 
-## 📄 License
-Academic Full Stack Development (FSD) project for **RV University**.
+
+## Deployment
+
+The frontend and backend are deployed on Render. The frontend calls the deployed backend API:
+
+- **Frontend:** [rvu-sports-portal.onrender.com](https://rvu-sports-portal.onrender.com)
+- **Backend API:** [rvu-sports-portal-backend.onrender.com](https://rvu-sports-portal-backend.onrender.com)
+
+The backend connects to MongoDB Atlas using environment variables configured in Render.
